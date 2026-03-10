@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USF AI Integration Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --usf-green: #006341;
+    --usf-gold: #C8A900;
+    --usf-dark: #0a1a12;
+    --usf-light: #f4f7f4;
+    --usf-mid: #e0ece5;
+    --accent: #C8A900;
+    --text: #1a2e22;
+    --muted: #5a7a65;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --radius: 14px;
+    --shadow: 0 4px 32px rgba(0,99,65,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--usf-light);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--usf-green);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .usf-badge {
+    width: 44px; height: 44px;
+    background: var(--usf-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--usf-dark);
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: white;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .header-text p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--usf-green) 0%, #004d32 60%, #002e1e 100%);
+    padding: 72px 32px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(200,169,0,0.13) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(200,169,0,0.07) 0%, transparent 50%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,169,0,0.18);
+    border: 1px solid rgba(200,169,0,0.4);
+    color: var(--usf-gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+  .hero h2 em {
+    font-style: italic;
+    color: var(--usf-gold);
+  }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* SCHOOL TABS */
+  .school-nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--usf-mid);
+    position: sticky;
+    top: 80px;
+    z-index: 90;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .school-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .school-nav-inner::-webkit-scrollbar { display: none; }
+  .school-tab {
+    padding: 16px 24px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .school-tab:hover { color: var(--usf-green); }
+  .school-tab.active {
+    color: var(--usf-green);
+    border-bottom-color: var(--usf-green);
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* MAJOR SELECTOR */
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .section-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--usf-green);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .major-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+  .major-btn {
+    background: white;
+    border: 1.5px solid var(--usf-mid);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.3;
+  }
+  .major-btn:hover {
+    border-color: var(--usf-green);
+    background: var(--usf-light);
+    color: var(--usf-green);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,99,65,0.12);
+  }
+  .major-btn.active {
+    background: var(--usf-green);
+    border-color: var(--usf-green);
+    color: white;
+    box-shadow: 0 4px 16px rgba(0,99,65,0.25);
+  }
+
+  /* SURVEY CARD */
+  .survey-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .survey-card-header {
+    background: linear-gradient(120deg, var(--usf-green), #004d32);
+    padding: 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .survey-card-header::after {
+    content: '';
+    position: absolute; right: -30px; top: -30px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(200,169,0,0.12);
+  }
+  .survey-card-header h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 6px;
+    position: relative; z-index: 1;
+  }
+  .survey-card-header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.85rem;
+    position: relative; z-index: 1;
+  }
+
+  .survey-body { padding: 40px; }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 24px;
+  }
+  .section-divider span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--usf-gold);
+    white-space: nowrap;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--usf-mid);
+  }
+  .section-divider::before { display: none; }
+
+  /* QUESTION */
+  .question {
+    margin-bottom: 32px;
+  }
+  .question-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+  }
+  .q-num {
+    background: var(--usf-green);
+    color: white;
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* LIKERT */
+  .likert-scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .likert-scale label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex: 1;
+    min-width: 52px;
+  }
+  .likert-scale input[type="radio"] { display: none; }
+  .likert-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--usf-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.18s;
+    background: white;
+  }
+  .likert-scale label:hover .likert-dot {
+    border-color: var(--usf-green);
+    color: var(--usf-green);
+    background: var(--usf-light);
+  }
+  .likert-scale input[type="radio"]:checked + .likert-dot {
+    background: var(--usf-green);
+    border-color: var(--usf-green);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,99,65,0.3);
+  }
+  .likert-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* FREQUENCY */
+  .freq-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .freq-options label {
+    cursor: pointer;
+  }
+  .freq-options input[type="radio"] { display: none; }
+  .freq-chip {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1.5px solid var(--usf-mid);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.18s;
+    background: white;
+  }
+  .freq-options label:hover .freq-chip {
+    border-color: var(--usf-green);
+    color: var(--usf-green);
+  }
+  .freq-options input[type="radio"]:checked + .freq-chip {
+    background: var(--usf-green);
+    border-color: var(--usf-green);
+    color: white;
+  }
+
+  /* CHECKBOXES */
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--usf-mid);
+    font-size: 0.88rem;
+    transition: all 0.18s;
+    background: white;
+  }
+  .checkbox-group label:hover {
+    border-color: var(--usf-green);
+    background: var(--usf-light);
+  }
+  .checkbox-group input[type="checkbox"] { display: none; }
+  .cb-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--usf-mid);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .checkbox-group input[type="checkbox"]:checked ~ .cb-box {
+    background: var(--usf-green);
+    border-color: var(--usf-green);
+  }
+  .checkbox-group input[type="checkbox"]:checked ~ .cb-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .checkbox-group label:has(input:checked) {
+    border-color: var(--usf-green);
+    background: #f0f7f4;
+  }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    border: 1.5px solid var(--usf-mid);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color 0.18s;
+    background: white;
+    line-height: 1.6;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--usf-green);
+    box-shadow: 0 0 0 3px rgba(0,99,65,0.08);
+  }
+  textarea::placeholder { color: #aabab0; }
+
+  /* SUBMIT */
+  .survey-footer {
+    padding: 0 40px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 16px;
+  }
+  .submit-btn {
+    background: var(--usf-green);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .submit-btn:hover {
+    background: #004d32;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,99,65,0.3);
+  }
+  .progress-info {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 48px 40px;
+  }
+  .success-msg.show { display: block; }
+  .success-icon {
+    width: 64px; height: 64px;
+    background: var(--usf-green);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .success-msg h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--usf-green);
+    margin-bottom: 8px;
+  }
+  .success-msg p { color: var(--muted); }
+
+  /* PLACEHOLDER */
+  .placeholder-state {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--muted);
+  }
+  .placeholder-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .placeholder-state h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--usf-green);
+    margin-bottom: 8px;
+  }
+  .placeholder-state p { font-size: 0.9rem; }
+
+  /* SCHOOL HIDDEN */
+  .school-section { display: none; }
+  .school-section.active { display: block; }
+
+  @media (max-width: 640px) {
+    .survey-body, .survey-footer { padding: 24px; }
+    .survey-card-header { padding: 24px; }
+    .likert-dot { width: 34px; height: 34px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="usf-badge">USF</div>
+    <div class="header-text">
+      <h1>AI Sentiment & Integration Survey</h1>
+      <p>University of San Francisco · Research Study 2026</p>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Student Research Survey</div>
+    <h2>How Are <em>You</em> Using AI<br>in Your Major?</h2>
+    <p>Help shape how USF integrates AI into curriculum. Select your school and major below to take a short, personalized survey. Takes under 8 minutes.</p>
+  </div>
+</div>
+
+<nav class="school-nav">
+  <div class="school-nav-inner">
+    <button class="school-tab active" onclick="switchSchool('cas', event)">College of Arts & Sciences</button>
+    <button class="school-tab" onclick="switchSchool('mgmt', event)">School of Management</button>
+    <button class="school-tab" onclick="switchSchool('nursing', event)">Nursing & Health Professions</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ======== COLLEGE OF ARTS & SCIENCES ======== -->
+  <div class="school-section active" id="school-cas">
+    <div class="section-header">
+      <h3>College of Arts & Sciences</h3>
+      <p>Select your major to open your personalized survey</p>
+    </div>
+    <div class="major-grid">
+      <button class="major-btn" onclick="showSurvey('advertising')">Advertising</button>
+      <button class="major-btn" onclick="showSurvey('architecture')">Architecture</button>
+      <button class="major-btn" onclick="showSurvey('arthistory')">Art History & Museum Studies</button>
+      <button class="major-btn" onclick="showSurvey('asian')">Asian Studies</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Biology</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Biotechnology</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Chemistry</button>
+      <button class="major-btn" onclick="showSurvey('comms')">Communication Studies</button>
+      <button class="major-btn" onclick="showSurvey('csds')">Computer Science</button>
+      <button class="major-btn" onclick="showSurvey('diversity')">Critical Diversity Studies</button>
+      <button class="major-btn" onclick="showSurvey('csds')">Data Science</button>
+      <button class="major-btn" onclick="showSurvey('design')">Design</button>
+      <button class="major-btn" onclick="showSurvey('poliecon')">Economics</button>
+      <button class="major-btn" onclick="showSurvey('education')">Education: Liberal Studies</button>
+      <button class="major-btn" onclick="showSurvey('csds')">Engineering</button>
+      <button class="major-btn" onclick="showSurvey('english')">English</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Environmental Science</button>
+      <button class="major-btn" onclick="showSurvey('diversity')">Environmental Studies</button>
+      <button class="major-btn" onclick="showSurvey('design')">Fine Arts</button>
+      <button class="major-btn" onclick="showSurvey('poliecon')">Global Studies</button>
+      <button class="major-btn" onclick="showSurvey('poliecon')">History</button>
+      <button class="major-btn" onclick="showSurvey('kinesiology')">Kinesiology</button>
+      <button class="major-btn" onclick="showSurvey('csds')">Mathematics</button>
+      <button class="major-btn" onclick="showSurvey('comms')">Media Studies</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Neuroscience</button>
+      <button class="major-btn" onclick="showSurvey('education')">Performing Arts & Social Justice</button>
+      <button class="major-btn" onclick="showSurvey('philosophy')">Philosophy</button>
+      <button class="major-btn" onclick="showSurvey('sciences')">Physics</button>
+      <button class="major-btn" onclick="showSurvey('poliecon')">Politics</button>
+      <button class="major-btn" onclick="showSurvey('psychsoc')">Psychology</button>
+      <button class="major-btn" onclick="showSurvey('psychsoc')">Sociology</button>
+      <button class="major-btn" onclick="showSurvey('philosophy')">Theology & Religious Studies</button>
+    </div>
+    <div id="survey-cas" class="survey-card" style="display:none;"></div>
+  </div>
+
+  <!-- ======== SCHOOL OF MANAGEMENT ======== -->
+  <div class="school-section" id="school-mgmt">
+    <div class="section-header">
+      <h3>School of Management</h3>
+      <p>Select your major to open your personalized survey</p>
+    </div>
+    <div class="major-grid">
+      <button class="major-btn" onclick="showSurvey('accounting')">Accounting</button>
+      <button class="major-btn" onclick="showSurvey('accounting')">Business Analytics</button>
+      <button class="major-btn" onclick="showSurvey('entrepreneurship')">Entrepreneurship & Innovation</button>
+      <button class="major-btn" onclick="showSurvey('accounting')">Finance</button>
+      <button class="major-btn" onclick="showSurvey('entrepreneurship')">International Business</button>
+      <button class="major-btn" onclick="showSurvey('entrepreneurship')">Management</button>
+      <button class="major-btn" onclick="showSurvey('marketing')">Marketing</button>
+    </div>
+    <div id="survey-mgmt" class="survey-card" style="display:none;"></div>
+  </div>
+
+  <!-- ======== NURSING ======== -->
+  <div class="school-section" id="school-nursing">
+    <div class="section-header">
+      <h3>School of Nursing & Health Professions</h3>
+      <p>Select your major to open your personalized survey</p>
+    </div>
+    <div class="major-grid">
+      <button class="major-btn" onclick="showSurvey('nursing')">Nursing (BSN)</button>
+      <button class="major-btn" onclick="showSurvey('publichealth')">Public Health (BSPH)</button>
+    </div>
+    <div id="survey-nursing" class="survey-card" style="display:none;"></div>
+  </div>
+
+</main>
+
+<script>
+const SURVEYS = {
+
+  // ——— UNIVERSAL CORE (used in every survey) ———
+  core: [
+    {
+      type: 'freq',
+      q: 'How often do you currently use generative AI tools (e.g., ChatGPT, Claude, Gemini) for academic work?',
+      options: ['Never','Rarely','Sometimes','Often','Almost Always']
+    },
+    {
+      type: 'likert',
+      q: 'I feel confident using generative AI tools to assist with tasks in my major.'
+    },
+    {
+      type: 'likert',
+      q: 'I believe AI will play a significant role in my future career field.'
+    },
+    {
+      type: 'likert',
+      q: 'I would feel more prepared for my career if my coursework included structured AI integration.'
+    },
+    {
+      type: 'open',
+      q: 'What is your biggest concern about using AI in your academic or professional work?'
+    }
+  ],
+
+  // ——— MAJOR-SPECIFIC ———
+  advertising: {
+    title: 'Advertising',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI tools to assist with copywriting, campaign ideation, or audience targeting.' },
+      { type: 'likert', q: 'I am comfortable presenting AI-assisted ad concepts as my own strategic work, given that I directed the creative process.' },
+      { type: 'likert', q: 'A class assignment where I use AI to develop a full campaign for a real SF business and pitch it to the class would be highly valuable for my career.' },
+      { type: 'check', q: 'Which AI uses feel most legitimate to you in advertising work? (Select all that apply)', options: ['Generating draft copy to edit','Competitor & market research','Creating mood boards or visual concepts','Analyzing campaign performance data','None — I prefer to work without AI'] },
+      { type: 'open', q: 'What would make you more confident using AI as a tool in your advertising coursework?' }
+    ]
+  },
+
+  architecture: {
+    title: 'Architecture',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI tools for design ideation, spatial rendering, or site analysis.' },
+      { type: 'likert', q: 'AI can meaningfully assist in the early concept phases of architectural design without replacing human creativity.' },
+      { type: 'likert', q: 'A studio project where I use AI to generate and refine design alternatives, then defend my choices in a critique, would be valuable for my development.' },
+      { type: 'open', q: 'Where do you see the greatest risk of AI misuse in architectural practice?' }
+    ]
+  },
+
+  arthistory: {
+    title: 'Art History & Museum Studies',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with art research, provenance investigation, or exhibit curation planning.' },
+      { type: 'likert', q: 'AI tools can add value to museum studies by making research and accessibility more efficient.' },
+      { type: 'likert', q: 'A project where I use AI to curate a virtual exhibit and present my thematic argument would be a valuable real-world learning experience.' },
+      { type: 'open', q: 'What ethical concerns do you have about AI\'s role in art authentication or cultural heritage?' }
+    ]
+  },
+
+  asian: {
+    title: 'Asian Studies',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI for language translation, cross-cultural research, or regional policy analysis.' },
+      { type: 'likert', q: 'AI tools can support nuanced understanding of Asian cultures and histories when used critically.' },
+      { type: 'likert', q: 'A simulation where I use AI to research and present a policy brief on an Asia-Pacific issue would be a meaningful learning experience.' },
+      { type: 'open', q: 'What biases or limitations have you noticed in AI tools when applied to Asian cultures or languages?' }
+    ]
+  },
+
+  sciences: {
+    title: 'Natural Sciences',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help interpret research papers, generate hypotheses, or assist with data analysis.' },
+      { type: 'likert', q: 'AI tools can responsibly support scientific research when used with proper validation.' },
+      { type: 'likert', q: 'A real research project where I use AI for literature review and data pattern recognition, then present my findings, would strengthen my scientific training.' },
+      { type: 'open', q: 'What safeguards should exist when students use AI in scientific research contexts?' }
+    ]
+  },
+
+  comms: {
+    title: 'Communication Studies / Media Studies',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with drafting, editing, or researching media content.' },
+      { type: 'likert', q: 'I am concerned that AI could undermine authentic storytelling and journalistic integrity.' },
+      { type: 'likert', q: 'An assignment where I use AI to research and structure a long-form piece, but must contribute my own original voice and analysis, would be highly valuable.' },
+      { type: 'open', q: 'Where do you draw the line between AI assistance and AI replacement in media work?' }
+    ]
+  },
+
+  csds: {
+    title: 'Computer Science / Data Science / Engineering / Math',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I regularly use AI coding assistants (e.g., GitHub Copilot, Claude) in my coursework or personal projects.' },
+      { type: 'likert', q: 'Using AI to help write code has improved my understanding of programming concepts.' },
+      { type: 'likert', q: 'Knowing how to effectively prompt and evaluate AI-generated code is now a core professional skill in my field.' },
+      { type: 'likert', q: 'A capstone project where I build a functional product using AI tools and present it to industry professionals would prepare me well for my career.' },
+      { type: 'open', q: 'How should professors set boundaries around AI tool use in CS/Engineering coursework?' }
+    ]
+  },
+
+  diversity: {
+    title: 'Critical Diversity Studies / Environmental Studies',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help synthesize research literature or identify patterns in qualitative social data.' },
+      { type: 'likert', q: 'I am concerned about bias embedded in AI systems when used in social science or environmental research.' },
+      { type: 'likert', q: 'A project where I analyze real community or environmental data with AI tools and present policy recommendations would be meaningful.' },
+      { type: 'open', q: 'How should AI use be handled differently in fields that study marginalized, vulnerable, or underrepresented communities?' }
+    ]
+  },
+
+  design: {
+    title: 'Design / Fine Arts',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI image or design tools (e.g., Midjourney, Adobe Firefly) as part of my creative process.' },
+      { type: 'likert', q: 'Using AI for design ideation enhances rather than diminishes my creative expression.' },
+      { type: 'likert', q: 'A project where I use AI as a creative collaborator and then present my concept and process to a critique panel would be a valuable experience.' },
+      { type: 'open', q: 'What does authentic authorship mean to you in a world where AI can generate visual work?' }
+    ]
+  },
+
+  education: {
+    title: 'Education / Performing Arts & Social Justice',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with lesson planning, curriculum design, or creative project development.' },
+      { type: 'likert', q: 'AI can help make education and the performing arts more accessible and equitable.' },
+      { type: 'likert', q: 'My current curriculum prepares me to use AI ethically and creatively in a classroom or community arts context.' },
+      { type: 'open', q: 'Where should AI be off-limits in education or the performing arts?' }
+    ]
+  },
+
+  english: {
+    title: 'English',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help with brainstorming, outlining, editing, or literary analysis.' },
+      { type: 'likert', q: 'I believe AI changes — but does not diminish — the value of developing strong writing skills.' },
+      { type: 'likert', q: 'A project where I use AI to assist with research or editing but must produce original critical analysis and present it would strengthen my career readiness.' },
+      { type: 'open', q: 'What does it mean to have an authentic voice as a writer in the age of AI?' }
+    ]
+  },
+
+  kinesiology: {
+    title: 'Kinesiology',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help analyze athletic performance data, develop training plans, or research injury prevention.' },
+      { type: 'likert', q: 'AI tools can meaningfully support evidence-based practice in sports science and physical therapy fields.' },
+      { type: 'likert', q: 'A capstone project where I use AI to build a personalized performance program for a real athlete and present my methodology would be highly valuable.' },
+      { type: 'open', q: 'What risks do you see in using AI for health and performance recommendations?' }
+    ]
+  },
+
+  philosophy: {
+    title: 'Philosophy / Theology & Religious Studies',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to explore counterarguments, research ethical frameworks, or stress-test my own reasoning.' },
+      { type: 'likert', q: 'Using AI as a philosophical "sparring partner" to challenge my arguments is a legitimate academic practice.' },
+      { type: 'likert', q: 'A course module where I use AI to map ethical arguments on a real policy issue, then present my own reasoned position, would be intellectually valuable.' },
+      { type: 'open', q: 'Do you think AI can reason ethically? Why or why not?' }
+    ]
+  },
+
+  poliecon: {
+    title: 'Politics / Global Studies / History / Economics',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to research policy issues, analyze historical events, or model economic scenarios.' },
+      { type: 'likert', q: 'AI can help surface perspectives and data that would otherwise take weeks to gather manually.' },
+      { type: 'likert', q: 'A simulation where I use AI to build a policy brief or economic model and present it in a mock government or UN setting would be highly valuable.' },
+      { type: 'open', q: 'What concerns do you have about AI being used to shape political narratives or historical interpretation?' }
+    ]
+  },
+
+  psychsoc: {
+    title: 'Psychology / Sociology',
+    school: 'College of Arts & Sciences',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help synthesize research literature or identify patterns in qualitative or survey data.' },
+      { type: 'likert', q: 'I am concerned about bias in AI systems when applied to social science research or mental health contexts.' },
+      { type: 'likert', q: 'A project where I analyze real community data using AI tools and present findings with policy recommendations would be meaningful for my career.' },
+      { type: 'open', q: 'How should AI use be handled differently in fields that study vulnerable populations or mental health?' }
+    ]
+  },
+
+  // ——— MANAGEMENT ———
+  accounting: {
+    title: 'Accounting / Finance / Business Analytics',
+    school: 'School of Management',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with financial modeling, data analysis, or interpreting business reports.' },
+      { type: 'likert', q: 'AI will significantly change the day-to-day responsibilities of accountants and financial analysts within a decade.' },
+      { type: 'likert', q: 'My current curriculum prepares me to use AI tools in financial analysis or audit contexts.' },
+      { type: 'likert', q: 'A simulation where I use AI to analyze a company\'s financials and present an investment recommendation to a mock board would be highly valuable.' },
+      { type: 'open', q: 'What aspects of accounting or finance do you believe AI should never replace?' }
+    ]
+  },
+
+  entrepreneurship: {
+    title: 'Entrepreneurship / Management / International Business',
+    school: 'School of Management',
+    specific: [
+      { type: 'likert', q: 'I have used AI to help develop a business plan, pitch deck, or market entry strategy.' },
+      { type: 'likert', q: 'Entrepreneurs who integrate AI into their workflow from day one have a meaningful competitive advantage.' },
+      { type: 'likert', q: 'A startup simulation where I use AI throughout product development and pitch my venture to real investors would be the most valuable thing my curriculum could offer.' },
+      { type: 'open', q: 'What ethical responsibilities do business leaders have when deploying AI in their organizations?' }
+    ]
+  },
+
+  marketing: {
+    title: 'Marketing',
+    school: 'School of Management',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with consumer research, content creation, or social media strategy.' },
+      { type: 'likert', q: 'Marketers who cannot effectively use AI tools will be at a competitive disadvantage within 5 years.' },
+      { type: 'likert', q: 'A project where I use AI to develop and pitch a full marketing strategy for a real brand, presenting to industry professionals, would be highly valuable.' },
+      { type: 'check', q: 'Which AI marketing skills do you most want to develop before graduation? (Select all that apply)', options: ['AI-driven consumer insights & segmentation','Automated content generation & editing','Predictive analytics for campaign performance','Personalization at scale','AI ethics in advertising'] },
+      { type: 'open', q: 'How should the marketing field set boundaries around AI-generated creative work?' }
+    ]
+  },
+
+  // ——— NURSING ———
+  nursing: {
+    title: 'Nursing (BSN)',
+    school: 'School of Nursing & Health Professions',
+    specific: [
+      { type: 'likert', q: 'I am aware of how AI is currently being used in clinical settings (e.g., diagnostic support, patient monitoring, EHR documentation).' },
+      { type: 'likert', q: 'I would feel comfortable using an AI-assisted tool to support clinical decision-making, as long as I retain final responsibility for patient care.' },
+      { type: 'likert', q: 'A simulation where I use AI to analyze a complex patient case and present a care plan, defending my clinical reasoning, would strengthen my nursing education.' },
+      { type: 'likert', q: 'Nursing education should formally teach students how to critically evaluate AI-generated clinical recommendations.' },
+      { type: 'open', q: 'Where should AI be strictly limited or off-limits in nursing practice?' }
+    ]
+  },
+
+  publichealth: {
+    title: 'Public Health (BSPH)',
+    school: 'School of Nursing & Health Professions',
+    specific: [
+      { type: 'likert', q: 'I have used AI to assist with epidemiological research, health communication, or community needs assessments.' },
+      { type: 'likert', q: 'AI has the potential to reduce health disparities if deployed equitably — but poses real risks if it reflects biased data.' },
+      { type: 'likert', q: 'A project where I use AI to analyze population health data and present a public health intervention plan to a mock city health department would be highly valuable.' },
+      { type: 'open', q: 'How should AI be governed in public health contexts to protect vulnerable communities?' }
+    ]
+  }
+};
+
+let currentSchool = 'cas';
+let currentSurveyKey = null;
+let qCounter = 0;
+
+function switchSchool(school, evt) {
+  currentSchool = school;
+  currentSurveyKey = null;
+
+  // Show correct school section, hide others
+  document.querySelectorAll('.school-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('school-' + school).classList.add('active');
+
+  // Update tab highlight
+  document.querySelectorAll('.school-tab').forEach(t => t.classList.remove('active'));
+  if (evt && evt.target) evt.target.classList.add('active');
+
+  // Reset all major button highlights
+  document.querySelectorAll('.major-btn').forEach(b => b.classList.remove('active'));
+
+  // Hide and clear all survey cards
+  ['cas', 'mgmt', 'nursing'].forEach(s => {
+    const el = document.getElementById('survey-' + s);
+    if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+  });
+}
+
+function showSurvey(key) {
+  // Always re-render — don't bail if same key, user may have switched schools
+  currentSurveyKey = key;
+
+  // Highlight the clicked major button
+  const schoolEl = document.getElementById('school-' + currentSchool);
+  if (schoolEl) {
+    schoolEl.querySelectorAll('.major-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('onclick') === `showSurvey('${key}')`);
+    });
+  }
+
+  // Render survey into the correct school's container
+  const container = document.getElementById('survey-' + currentSchool);
+  if (!container) return;
+  container.style.display = 'block';
+  container.innerHTML = buildSurvey(key);
+
+  // Smooth scroll to the survey
+  setTimeout(() => container.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+function buildSurvey(key) {
+  const data = SURVEYS[key];
+  const allQ = [...SURVEYS.core, ...data.specific];
+  qCounter = 0;
+
+  let html = `
+    <div class="survey-card-header">
+      <h4>${data.title}</h4>
+      <p>${data.school} &nbsp;·&nbsp; ${allQ.length} questions &nbsp;·&nbsp; ~6–8 minutes</p>
+    </div>
+    <form class="survey-body" onsubmit="submitSurvey(event, '${key}')">
+      <div class="section-divider"><span>Core Questions — All Majors</span></div>`;
+
+  SURVEYS.core.forEach((q, i) => {
+    html += renderQuestion(q, i + 1);
+  });
+
+  html += `<div class="section-divider"><span>${data.title} — Major-Specific Questions</span></div>`;
+
+  data.specific.forEach((q, i) => {
+    html += renderQuestion(q, SURVEYS.core.length + i + 1);
+  });
+
+  html += `
+    </form>
+    <div class="survey-footer">
+      <span class="progress-info">${allQ.length} questions total</span>
+      <button class="submit-btn" onclick="submitSurvey(event, '${key}')">Submit Survey →</button>
+    </div>
+    <div class="success-msg" id="success-${key}">
+      <div class="success-icon">✓</div>
+      <h4>Thank you for your response!</h4>
+      <p>Your input helps shape how USF integrates AI into curriculum across all majors.</p>
+    </div>`;
+
+  return html;
+}
+
+function renderQuestion(q, num) {
+  // Use deterministic name so submitSurvey can reliably find each field
+  const uid = `q_${num}`;
+  let input = '';
+
+  if (q.type === 'likert') {
+    input = `
+      <div class="likert-scale">
+        ${[1,2,3,4,5].map(n => `
+          <label>
+            <input type="radio" name="${uid}" value="${n}">
+            <div class="likert-dot">${n}</div>
+          </label>`).join('')}
+      </div>
+      <div class="likert-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>`;
+  } else if (q.type === 'freq') {
+    input = `<div class="freq-options">${q.options.map(o => `
+      <label><input type="radio" name="${uid}" value="${o}"><span class="freq-chip">${o}</span></label>`).join('')}</div>`;
+  } else if (q.type === 'open') {
+    input = `<textarea name="${uid}" placeholder="Share your thoughts..." rows="3"></textarea>`;
+  } else if (q.type === 'check') {
+    input = `<div class="checkbox-group">${q.options.map(o => `
+      <label>
+        <input type="checkbox" name="${uid}" value="${o}">
+        <span class="cb-text">${o}</span>
+        <span class="cb-box"></span>
+      </label>`).join('')}</div>`;
+  }
+
+  return `
+    <div class="question">
+      <div class="question-label">
+        <span class="q-num">${num}</span>
+        <span>${q.q}</span>
+      </div>
+      ${input}
+    </div>`;
+}
+
+// ─────────────────────────────────────────────
+// GOOGLE SHEETS CONFIG
+// Paste your Apps Script Web App URL below
+// after completing the setup steps.
+// ─────────────────────────────────────────────
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx82gusGVHWaVB8m0iRQy1Et5YjcJ6XD6s12uL6Osi-q_NT5kpvEKxHuU5nfgDJTSO4/exec';
+
+function submitSurvey(event, key) {
+  event.preventDefault();
+
+  if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL_HERE') {
+    showConfigWarning();
+    return;
+  }
+
+  const card = document.getElementById('survey-' + currentSchool);
+  const form = card.querySelector('form');
+  const footer = card.querySelector('.survey-footer');
+  const submitBtn = footer ? footer.querySelector('.submit-btn') : null;
+
+  // Collect all answers
+  const data = SURVEYS[key];
+  const allQ = [...SURVEYS.core, ...data.specific];
+  const payload = {
+    timestamp: new Date().toISOString(),
+    major: data.title,
+    school: data.school,
+    answers: {}
+  };
+
+  // Map each question to its answer using deterministic field names q_1, q_2, etc.
+  allQ.forEach((q, i) => {
+    const fieldName = `q_${i + 1}`;
+    const label = `Q${i+1}: ${q.q.substring(0, 60)}`;
+    let answer = '';
+
+    if (q.type === 'likert' || q.type === 'freq') {
+      const checked = form.querySelector(`input[name="${fieldName}"]:checked`);
+      answer = checked ? checked.value : '';
+    } else if (q.type === 'check') {
+      const checked = form.querySelectorAll(`input[name="${fieldName}"]:checked`);
+      answer = Array.from(checked).map(el => el.value).join('; ');
+    } else if (q.type === 'open') {
+      const ta = form.querySelector(`textarea[name="${fieldName}"]`);
+      answer = ta ? ta.value.trim() : '';
+    }
+
+    payload.answers[label] = answer;
+  });
+
+  // Show loading state
+  if (submitBtn) {
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.7';
+  }
+
+  // POST to Google Apps Script
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    // no-cors means we can't read response, but if no error = success
+    showSuccess(card, form, footer);
+  })
+  .catch(err => {
+    console.error('Submission error:', err);
+    showError(card, submitBtn);
+  });
+}
+
+function showSuccess(card, form, footer) {
+  const success = card.querySelector('.success-msg');
+  if (form) form.style.display = 'none';
+  if (footer) footer.style.display = 'none';
+  if (success) success.classList.add('show');
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function showError(card, submitBtn) {
+  if (submitBtn) {
+    submitBtn.textContent = 'Submission Failed — Try Again';
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '1';
+    submitBtn.style.background = '#c0392b';
+  }
+}
+
+function showConfigWarning() {
+  const existing = document.getElementById('config-warning');
+  if (existing) {
+    existing.style.animation = 'none';
+    setTimeout(() => existing.style.animation = 'shake 0.4s ease', 10);
+    return;
+  }
+  const banner = document.createElement('div');
+  banner.id = 'config-warning';
+  banner.innerHTML = `
+    <div style="
+      position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+      background:#1a2e22; color:white; padding:16px 28px; border-radius:12px;
+      font-size:0.88rem; font-weight:500; z-index:9999;
+      box-shadow:0 8px 32px rgba(0,0,0,0.3); display:flex; align-items:center; gap:12px;
+      animation: slideUp 0.3s ease;
+      max-width:520px; width:90%;
+    ">
+      <span style="font-size:20px;">⚠️</span>
+      <span>Please add your <strong>Apps Script URL</strong> to the HTML file first. See setup instructions below.</span>
+      <button onclick="this.parentElement.parentElement.remove()" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:18px;margin-left:auto;">✕</button>
+    </div>`;
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 6000);
+}
+</script>
+
+<!-- SETUP INSTRUCTIONS BANNER -->
+<div id="setup-banner" style="
+  background: linear-gradient(120deg, #1a2e22, #0a1a12);
+  color: white;
+  padding: 48px 32px;
+  text-align: center;
+">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <div style="
+      display:inline-block; background:rgba(200,169,0,0.15);
+      border:1px solid rgba(200,169,0,0.4); color:#C8A900;
+      font-size:0.72rem; font-weight:700; letter-spacing:0.1em;
+      text-transform:uppercase; padding:6px 16px; border-radius:100px; margin-bottom:20px;
+    ">⚡ One-Time Setup Required</div>
+    <h2 style="font-family:'Playfair Display',serif; font-size:1.7rem; margin-bottom:12px; color:white;">Connect to Google Sheets in 5 Minutes</h2>
+    <p style="color:rgba(255,255,255,0.65); font-size:0.92rem; line-height:1.7; margin-bottom:32px;">
+      Follow these steps once to send all survey responses directly to a Google Spreadsheet you own.
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; text-align:left; margin-bottom:32px;">
+      <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:20px;">
+        <div style="color:#C8A900; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Step 1</div>
+        <div style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.8);">Go to <strong style="color:white;">script.google.com</strong> → New Project → paste the Apps Script code provided in <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">apps-script.gs</code></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:20px;">
+        <div style="color:#C8A900; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Step 2</div>
+        <div style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.8);">Click <strong style="color:white;">Deploy → New Deployment → Web App</strong>. Set access to <em>"Anyone"</em>. Copy the Web App URL.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:20px;">
+        <div style="color:#C8A900; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Step 3</div>
+        <div style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.8);">Open this HTML file in a text editor. Find <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">YOUR_APPS_SCRIPT_URL_HERE</code> and replace it with your URL. Save.</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:20px;">
+        <div style="color:#C8A900; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Step 4</div>
+        <div style="font-size:0.88rem; line-height:1.6; color:rgba(255,255,255,0.8);">Responses flow into your Google Sheet automatically — one tab per major, with timestamps and all answers.</div>
+      </div>
+    </div>
+    <p style="color:rgba(255,255,255,0.4); font-size:0.78rem;">
+      All data stays in your own Google account. No third-party services involved.
+    </p>
+  </div>
+</div>
+
+<style>
+@keyframes slideUp {
+  from { opacity:0; transform:translateX(-50%) translateY(20px); }
+  to { opacity:1; transform:translateX(-50%) translateY(0); }
+}
+@keyframes shake {
+  0%,100% { transform:translateX(-50%); }
+  25% { transform:translateX(calc(-50% - 8px)); }
+  75% { transform:translateX(calc(-50% + 8px)); }
+}
+</style>
+</body>
+</html>
